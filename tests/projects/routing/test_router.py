@@ -1,20 +1,19 @@
-#!/usr/bin/python3
 """
 Router testing using UDP sockets
 
 @author: Roman Yasinovskyy
-@version: 2024.12
+@version: 2026.12
 """
 
-import importlib
 import pathlib
 import sys
+from importlib import util
+from unittest import mock
 
-import mock
 import pytest
 
 try:
-    importlib.util.find_spec(".".join(pathlib.Path(__file__).parts[-3:-1]), "src")
+    util.find_spec(".".join(pathlib.Path(__file__).parts[-3:-1]), "src")
 except ModuleNotFoundError:
     sys.path.append(f"{pathlib.Path(__file__).parents[3]}/")
 finally:
@@ -45,7 +44,7 @@ def test_read_config_file(routing_table):
 
 
 def test_read_config_file_error():
-    """Read config file"""
+    """Read config file error"""
     with pytest.raises(FileNotFoundError) as fnf_err:
         read_config_file("data/projects/routing/wrong_file.txt")
     assert (
